@@ -31,6 +31,7 @@ model User {
   quizzes        Quiz[]
   hostedGames    GameSession[]
   participations Participant[]
+  images         UploadedImage[]
 
   @@map("users")
 }
@@ -144,6 +145,29 @@ model AnswerOption {
 
   @@unique([questionId, order])
   @@map("answer_options")
+}
+
+/// Картинки вопросов и вариантов. Хранятся в БД, а не в объектном хранилище:
+/// внешних ключей для S3/UploadThing у проекта нет, а класть файлы на диск нельзя —
+/// у Railway файловая система эфемерная и переживёт только до следующего деплоя.
+/// Отдаются по адресу /api/images/{id}, поэтому в вопросе лежит ссылка, а не данные:
+/// снимок квиза в сессии не раздувается копиями изображений.
+/// Переезд на S3 сводится к замене обработчика загрузки — модель не меняется.
+model UploadedImage {
+  id       String @id @default(cuid())
+  ownerId  String
+  mimeType String
+  bytes    Bytes
+  width    Int
+  height   Int
+  byteSize Int
+
+  createdAt DateTime @default(now())
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@map("uploaded_images")
 }
 
 // ─────────────────────────── Игровая сессия ───────────────────────────

@@ -1,6 +1,10 @@
+import Link from "next/link";
+import { QuizCardActions } from "@/components/quiz/quiz-card-actions";
 import { Card } from "@/components/ui/card";
 import { requireRole } from "@/lib/auth/current-user";
 import { prisma } from "@/lib/prisma";
+import { findProblems } from "@/lib/quiz-readiness";
+import { createQuiz } from "./actions";
 
 export const metadata = { title: "Мои квизы — QuizVK" };
 export const dynamic = "force-dynamic";
@@ -14,7 +18,17 @@ export default async function OrganizerPage() {
       orderBy: { updatedAt: "desc" },
       include: {
         category: { select: { name: true } },
-        _count: { select: { questions: true, sessions: true } },
+        _count: { select: { sessions: true } },
+        questions: {
+          orderBy: { order: "asc" },
+          select: {
+            id: true,
+            order: true,
+            type: true,
+            text: true,
+            options: { select: { text: true, isCorrect: true } },
+          },
+        },
       },
     }),
     prisma.gameSession.count({ where: { hostId: user.userId } }),
@@ -22,51 +36,75 @@ export default async function OrganizerPage() {
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 p-6 py-10">
-      <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl">Мои квизы</h1>
           <p className="text-muted-foreground mt-1">
             Игр проведено: <span className="tabular">{sessionsCount}</span>
           </p>
         </div>
+
+        <form action={createQuiz}>
+          <button
+            type="submit"
+            className="bg-primary text-on-primary hover:bg-primary-hover min-h-11 cursor-pointer rounded-[--radius-field] px-6 py-3 font-semibold transition-colors duration-200"
+          >
+            Создать квиз
+          </button>
+        </form>
       </div>
 
       {quizzes.length === 0 ? (
         <Card className="text-center">
           <p className="font-semibold">Пока ни одного квиза</p>
           <p className="text-muted-foreground mt-2 text-sm">
-            Конструктор появится на этапе 4 — тогда здесь будет кнопка создания.
+            Нажмите «Создать квиз» — откроется конструктор с первым вопросом.
           </p>
         </Card>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {quizzes.map((quiz) => {
-            const ready = quiz._count.questions > 0;
+            // Те же правила, что и в конструкторе: карточка сразу показывает,
+            // можно ли запускать, а не выясняет это при нажатии
+            const problems = findProblems(quiz.questions);
 
             return (
-              <Card key={quiz.id}>
+              <Card key={quiz.id} className="flex flex-col">
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <span className="border-border bg-surface-raised text-muted-foreground rounded-full border px-3 py-1 text-sm font-semibold">
                     {quiz.category?.name ?? "Без категории"}
                   </span>
                   <span className="tabular text-muted-foreground text-sm">
-                    {quiz._count.questions} вопр.
+                    {quiz.questions.length} вопр.
                   </span>
                 </div>
 
-                <h2 className="text-lg">{quiz.title}</h2>
-                <p className="text-muted-foreground mt-2 text-sm">
+                <Link href={`/organizer/quiz/${quiz.id}`} className="group">
+                  <h2 className="group-hover:text-primary text-lg">
+                    {quiz.title}
+                  </h2>
+                </Link>
+
+                <p className="text-muted-foreground mt-2 flex-1 text-sm">
                   {quiz._count.sessions > 0
                     ? `Проведён ${quiz._count.sessions} раз`
                     : "Ещё не проводился"}
                 </p>
 
-                {/* Состояние «нельзя запустить» видно до нажатия, а не после */}
-                {!ready && (
-                  <p className="bg-destructive/12 text-destructive mt-3 inline-block rounded-full px-3 py-1 text-sm font-semibold">
-                    Нет вопросов — нельзя запустить
+                {problems.length > 0 && (
+                  <p className="bg-destructive/12 text-destructive mt-3 inline-block self-start rounded-full px-3 py-1 text-sm font-semibold">
+                    {problems.length === 1
+                      ? problems[0].questionOrder
+                        ? `Вопрос ${problems[0].questionOrder}: ${problems[0].message}`
+                        : problems[0].message
+                      : `Замечаний: ${problems.length}`}
                   </p>
                 )}
+
+                <QuizCardActions
+                  quizId={quiz.id}
+                  played={quiz._count.sessions}
+                />
               </Card>
             );
           })}
