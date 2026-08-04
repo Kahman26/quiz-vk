@@ -1,0 +1,24 @@
+// Модель БД QuizVK. Полная схема — этап 2 плана (см. ROADMAP.md, раздел 3).
+// Сейчас здесь только справочник категорий: этого достаточно, чтобы проверить
+// подключение к Neon первой миграцией, и это часть итоговой модели, а не заглушка.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// URL подключения задаются в prisma.config.ts (требование Prisma 7)
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id   String @id @default(cuid())
+  name String
+  slug String @unique
+  icon String?
+
+  createdAt DateTime @default(now())
+
+  @@map("categories")
+}
