@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuizVK — прототипы интерфейса</title>
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <div class="board" style="max-width: 900px">
+      <header>
+        <h1>QuizVK — прототипы интерфейса</h1>
+        <p class="muted">
+          Этап 1 плана. Токены совпадают с приложением (src/app/globals.css),
+          правила — в design-system/quizvk/MASTER.md.
+        </p>
+      </header>
+
+      <div class="stack">
+        <a
+          class="card"
+          href="auth.html"
+          style="text-decoration: none; color: inherit"
+        >
+          <h3 style="font-size: 20px">Главная, вход, подключение к игре</h3>
+          <p class="small muted" style="margin-top: 8px">
+            Лендинг, вход, регистрация с выбором роли, ввод никнейма, ошибка
+            кода
+          </p>
+        </a>
+
+        <a
+          class="card"
+          href="organizer.html"
+          style="text-decoration: none; color: inherit"
+        >
+          <h3 style="font-size: 20px">Кабинет организатора</h3>
+          <p class="small muted" style="margin-top: 8px">
+            Список квизов, конструктор вопросов, отчёт по проведённой игре
+          </p>
+        </a>
+
+        <a
+          class="card"
+          href="game-host.html"
+          style="text-decoration: none; color: inherit"
+        >
+          <h3 style="font-size: 20px">Экран ведущего</h3>
+          <p class="small muted" style="margin-top: 8px">
+            Лобби с кодом и QR, вопрос, распределение ответов, потеря связи
+          </p>
+        </a>
+
+        <a
+          class="card"
+          href="game-player.html"
+          style="text-decoration: none; color: inherit"
+        >
+          <h3 style="font-size: 20px">Экран участника</h3>
+          <p class="small muted" style="margin-top: 8px">
+            Ожидание, плитки ответов, ответ принят, верно / не успели, реконнект
+          </p>
+        </a>
+
+        <a
+          class="card"
+          href="results.html"
+          style="text-decoration: none; color: inherit"
+        >
+          <h3 style="font-size: 20px">Результаты</h3>
+          <p class="small muted" style="margin-top: 8px">
+            Промежуточный лидерборд, подиум, итог участника, история участий
+          </p>
+        </a>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 style="font-size: 20px; margin-bottom: 12px">Перенос в Figma</h2>
+      <ol class="small muted" style="padding-left: 20px; line-height: 1.8">
+        <li>Открыть нужный файл прототипа в браузере</li>
+        <li>
+          В Figma запустить плагин <strong>html.to.design</strong> → вкладка URL
+        </li>
+        <li>
+          Вставить локальный адрес страницы (например,
+          <code>http://localhost:3000/design/auth.html</code>) или загрузить
+          HTML-файл вкладкой Import
+        </li>
+        <li>
+          Каждый блок <code>.frame</code> станет отдельным фреймом на холсте
+        </li>
+      </ol>
+    </div>
+  </body>
+</html>

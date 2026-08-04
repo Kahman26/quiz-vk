@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuizVK — прототипы: экран ведущего</title>
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <div class="board">
+      <header>
+        <h1>Экран ведущего</h1>
+        <p class="muted">
+          Выводится на проектор. Правила экрана —
+          design-system/quizvk/pages/host.md
+        </p>
+      </header>
+
+      <div class="frames">
+        <!-- ЛОББИ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Лобби · 1280px</div>
+          <div class="frame f-desktop">
+            <div class="appbar">
+              <span class="logo">QuizVK</span>
+              <span class="badge">Древний Рим · 12 вопросов</span>
+            </div>
+            <div class="pad-lg" style="text-align: center; padding-top: 48px">
+              <p class="muted">Зайдите на quizvk.app и введите код</p>
+              <p
+                class="display tabular"
+                style="font-size: 96px; letter-spacing: 0.08em; margin: 16px 0"
+              >
+                847 213
+              </p>
+
+              <div
+                style="
+                  width: 160px;
+                  height: 160px;
+                  margin: 0 auto 32px;
+                  background: repeating-conic-gradient(
+                    var(--foreground) 0 25%,
+                    transparent 0 50%
+                  );
+                  background-size: 16px 16px;
+                  border: 8px solid var(--surface);
+                  border-radius: 8px;
+                  box-shadow: var(--shadow-md);
+                "
+                role="img"
+                aria-label="QR-код для подключения"
+              ></div>
+
+              <div class="row between" style="margin-bottom: 16px">
+                <span style="font-weight: 600">
+                  Подключились: <span class="tabular">18</span>
+                </span>
+                <button class="btn btn-accent btn-lg">Начать игру</button>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 8px;
+                  justify-content: center;
+                "
+              >
+                <span class="badge">Анна</span>
+                <span class="badge">Пётр</span>
+                <span class="badge">Мария</span>
+                <span class="badge">Дмитрий</span>
+                <span class="badge">Ольга</span>
+                <span class="badge">Иван</span>
+                <span class="badge">Ксения</span>
+                <span class="badge">Сергей</span>
+                <span class="badge">Настя</span>
+                <span class="badge">Егор</span>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Код — крупнейший элемент экрана, читается с задних рядов. QR рядом,
+            потому что набирать шесть цифр с телефона долго и с ошибками.
+          </p>
+        </div>
+
+        <!-- ВОПРОС -->
+        <div class="frame-wrap">
+          <div class="frame-label">Вопрос идёт · 1280px</div>
+          <div class="frame f-desktop">
+            <div class="pad-lg" style="padding-top: 24px">
+              <div class="row between" style="margin-bottom: 16px">
+                <span class="badge tabular">Вопрос 2 из 12</span>
+                <span class="row">
+                  <span class="badge tabular">Ответили 12 из 18</span>
+                  <span
+                    class="display tabular"
+                    style="font-size: 40px; color: var(--primary)"
+                    >14</span
+                  >
+                </span>
+              </div>
+
+              <div class="timer" style="margin-bottom: 40px">
+                <span style="width: 47%"></span>
+              </div>
+
+              <h1
+                style="font-size: 52px; text-align: center; margin-bottom: 32px"
+              >
+                Кто изображён на этой монете?
+              </h1>
+
+              <div
+                style="
+                  height: 220px;
+                  margin: 0 auto 32px;
+                  max-width: 420px;
+                  background: var(--surface);
+                  border: 1px solid var(--border);
+                  border-radius: var(--r-card);
+                  display: grid;
+                  place-items: center;
+                "
+                class="muted small"
+                role="img"
+                aria-label="Изображение вопроса"
+              >
+                изображение вопроса
+              </div>
+
+              <div class="tiles" style="grid-template-columns: repeat(4, 1fr)">
+                <div class="tile t1">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 4 L29 28 H3 Z" fill="currentColor" />
+                  </svg>
+                  Юлий Цезарь
+                </div>
+                <div class="tile t2">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 3 L29 16 L16 29 L3 16 Z" fill="currentColor" />
+                  </svg>
+                  Октавиан Август
+                </div>
+                <div class="tile t3">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <circle cx="16" cy="16" r="13" fill="currentColor" />
+                  </svg>
+                  Нерон
+                </div>
+                <div class="tile t4">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="24"
+                      height="24"
+                      rx="3"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  Траян
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Показан счётчик ответивших, но не распределение по вариантам:
+            распределение выдало бы популярный ответ тем, кто ещё не ответил.
+            Признаков правильного ответа на экране нет.
+          </p>
+        </div>
+
+        <!-- РЕЗУЛЬТАТ ВОПРОСА -->
+        <div class="frame-wrap">
+          <div class="frame-label">Результат вопроса · 1280px</div>
+          <div class="frame f-desktop">
+            <div class="pad-lg" style="padding-top: 32px">
+              <h1
+                style="font-size: 40px; text-align: center; margin-bottom: 8px"
+              >
+                Кто изображён на этой монете?
+              </h1>
+              <p class="muted" style="text-align: center; margin-bottom: 32px">
+                Верно ответили <span class="tabular">4 из 18</span> — самый
+                сложный вопрос игры
+              </p>
+
+              <div class="dist" style="margin-bottom: 24px">
+                <div class="dist-col">
+                  <div
+                    class="dist-bar"
+                    style="background: var(--answer-1); height: 55%"
+                  >
+                    7
+                  </div>
+                </div>
+                <div class="dist-col">
+                  <div
+                    class="dist-bar"
+                    style="background: var(--answer-2); height: 32%"
+                  >
+                    4
+                  </div>
+                </div>
+                <div class="dist-col">
+                  <div
+                    class="dist-bar"
+                    style="background: var(--answer-3); height: 40%"
+                  >
+                    5
+                  </div>
+                </div>
+                <div class="dist-col">
+                  <div
+                    class="dist-bar"
+                    style="background: var(--answer-4); height: 16%"
+                  >
+                    2
+                  </div>
+                </div>
+              </div>
+
+              <div class="dist" style="height: auto">
+                <div class="dist-label">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 4 L29 28 H3 Z" fill="var(--answer-1)" />
+                  </svg>
+                  Юлий Цезарь
+                </div>
+                <div class="dist-label" style="font-weight: 700">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M16 3 L29 16 L16 29 L3 16 Z"
+                      fill="var(--answer-2)"
+                    />
+                  </svg>
+                  Октавиан Август
+                  <span class="badge badge-success">верно</span>
+                </div>
+                <div class="dist-label">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <circle cx="16" cy="16" r="13" fill="var(--answer-3)" />
+                  </svg>
+                  Нерон
+                </div>
+                <div class="dist-label">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="24"
+                      height="24"
+                      rx="3"
+                      fill="var(--answer-4)"
+                    />
+                  </svg>
+                  Траян
+                </div>
+              </div>
+
+              <div class="row between" style="margin-top: 40px">
+                <button class="btn btn-ghost">Завершить игру</button>
+                <button class="btn btn-accent btn-lg">Дальше</button>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Правильный вариант помечен подписью «верно» и жирным начертанием, а
+            не только цветом столбца.
+          </p>
+        </div>
+
+        <!-- ОБРЫВ СВЯЗИ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Потеря связи · 1280px</div>
+          <div class="frame f-desktop" style="min-height: 400px">
+            <div
+              class="pad-lg"
+              style="display: grid; place-items: center; min-height: 400px"
+            >
+              <div style="text-align: center; max-width: 520px">
+                <span class="badge badge-danger" style="margin-bottom: 16px"
+                  >Нет соединения</span
+                >
+                <h1 style="font-size: 32px; margin-bottom: 12px">
+                  Переподключаемся…
+                </h1>
+                <p class="muted">
+                  Игра не остановлена: таймер вопроса продолжает идти на
+                  сервере, ответы участников принимаются. Экран обновится сам,
+                  как только связь восстановится.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Отдельный экран для нештатной ветки. Ведущему важно понимать, что
+            игра не сломалась и вмешиваться не нужно.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

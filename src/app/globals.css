@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Токены дизайн-системы. Источник правды — design-system/quizvk/MASTER.md.
+   Все значения проверены на контраст по WCAG; менять только вместе с MASTER.md. */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #eff6ff;
+  --surface: #ffffff;
+  --surface-raised: #f8fbff;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --on-primary: #ffffff;
+
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  /* Тёмный, не белый: белый на янтарном даёт 2.15:1 — см. MASTER.md */
+  --on-accent: #0f172a;
+
+  --secondary: #7c3aed;
+  --destructive: #dc2626;
+  --success: #15803d;
+  --border: #e4ecfc;
+  --ring: #2563eb;
+
+  /* Плитки ответов. Различаются цветом И формой — см. MASTER.md */
+  --answer-1: #b91c1c;
+  --answer-2: #1d4ed8;
+  --answer-3: #b45309;
+  --answer-4: #15803d;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 10px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 24px 48px rgba(15, 23, 42, 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Не инверсия светлой темы: фон холодный синий, акценты осветлены
+       и десатурированы, иначе на тёмном они выжигают глаз. */
+    --background: #0b1220;
+    --surface: #131c2e;
+    --surface-raised: #1b2740;
+    --foreground: #e8eef9;
+    --muted-foreground: #9db0ce;
+
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --on-primary: #0b1220;
+
+    --accent: #fbbf24;
+    --accent-hover: #fcd34d;
+    --on-accent: #0b1220;
+
+    --secondary: #a78bfa;
+    --destructive: #f87171;
+    --success: #4ade80;
+    --border: #243149;
+    --ring: #60a5fa;
+
+    --answer-1: #dc2626;
+    --answer-2: #3b82f6;
+    --answer-3: #d97706;
+    --answer-4: #16a34a;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.55);
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+
+  --color-secondary: var(--secondary);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-answer-1: var(--answer-1);
+  --color-answer-2: var(--answer-2);
+  --color-answer-3: var(--answer-3);
+  --color-answer-4: var(--answer-4);
+
+  --font-display: var(--font-russo-one);
+  --font-sans: var(--font-onest);
+
+  --radius-field: 8px;
+  --radius-card: 12px;
+  --radius-modal: 16px;
+
+  --shadow-card: var(--shadow-md);
+  --shadow-card-hover: var(--shadow-lg);
+  --shadow-modal: var(--shadow-xl);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-onest), system-ui, sans-serif;
+}
+
+/* Заголовки — акцидентным шрифтом, с плотным межстрочным */
+h1,
+h2,
+h3 {
+  font-family: var(--font-russo-one), var(--font-onest), system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+/* Цифры таймера, счёта и лидерборда не должны прыгать при смене значения */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Кольцо фокуса единое по всему приложению — убирать его запрещено */
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

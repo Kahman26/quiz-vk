@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuizVK — прототипы: кабинет организатора</title>
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <div class="board">
+      <header>
+        <h1>Кабинет организатора и конструктор квизов</h1>
+        <p class="muted">Экраны этапа 4 плана.</p>
+      </header>
+
+      <div class="frames">
+        <!-- КАБИНЕТ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Мои квизы · 1280px</div>
+          <div class="frame f-desktop">
+            <div class="appbar">
+              <span class="logo">QuizVK</span>
+              <div class="row">
+                <span class="small muted">Анна Соколова</span>
+                <span class="badge">Организатор</span>
+              </div>
+            </div>
+            <div class="sidebar-layout">
+              <nav class="sidebar">
+                <div class="stack" style="gap: 4px">
+                  <a class="nav-item active" href="#">Мои квизы</a>
+                  <a class="nav-item" href="#">История игр</a>
+                  <a class="nav-item" href="#">Настройки</a>
+                </div>
+              </nav>
+              <div class="pad-lg">
+                <div class="row between" style="margin-bottom: 24px">
+                  <h1 style="font-size: 28px">Мои квизы</h1>
+                  <button class="btn btn-primary">Создать квиз</button>
+                </div>
+
+                <div class="grid-3">
+                  <div class="card">
+                    <div class="row between" style="margin-bottom: 12px">
+                      <span class="badge">История</span>
+                      <span class="tiny muted tabular">12 вопросов</span>
+                    </div>
+                    <h3 style="font-size: 18px">Древний Рим</h3>
+                    <p class="tiny muted" style="margin: 8px 0 16px">
+                      Проведён 3 раза · последний 28 июля
+                    </p>
+                    <div class="row">
+                      <button class="btn btn-accent" style="flex: 1">
+                        Запустить
+                      </button>
+                      <button class="btn btn-ghost">Изменить</button>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <div class="row between" style="margin-bottom: 12px">
+                      <span class="badge">Наука</span>
+                      <span class="tiny muted tabular">8 вопросов</span>
+                    </div>
+                    <h3 style="font-size: 18px">Космос и планеты</h3>
+                    <p class="tiny muted" style="margin: 8px 0 16px">
+                      Ещё не проводился
+                    </p>
+                    <div class="row">
+                      <button class="btn btn-accent" style="flex: 1">
+                        Запустить
+                      </button>
+                      <button class="btn btn-ghost">Изменить</button>
+                    </div>
+                  </div>
+
+                  <div
+                    class="card"
+                    style="
+                      border-style: dashed;
+                      display: grid;
+                      place-items: center;
+                      min-height: 200px;
+                      box-shadow: none;
+                    "
+                  >
+                    <div style="text-align: center">
+                      <p class="muted small" style="margin-bottom: 12px">
+                        Черновик без вопросов
+                      </p>
+                      <span class="badge badge-danger">Нельзя запустить</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Квиз без вопросов помечен явно и его нельзя запустить — валидация
+            видна до нажатия, а не в виде ошибки после.
+          </p>
+        </div>
+
+        <!-- КОНСТРУКТОР -->
+        <div class="frame-wrap">
+          <div class="frame-label">Конструктор квиза · 1280px</div>
+          <div class="frame f-desktop">
+            <div class="appbar">
+              <span class="logo">QuizVK</span>
+              <div class="row">
+                <span class="badge badge-success">Сохранено</span>
+                <button class="btn btn-ghost">Настройки</button>
+                <button class="btn btn-accent">Запустить игру</button>
+              </div>
+            </div>
+
+            <div class="pad-lg">
+              <input
+                class="input"
+                value="Древний Рим"
+                style="
+                  font-family: &quot;Russo One&quot;, sans-serif;
+                  font-size: 28px;
+                  border-color: transparent;
+                  background: transparent;
+                  padding-left: 0;
+                  margin-bottom: 24px;
+                "
+                aria-label="Название квиза"
+              />
+
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 340px 1fr;
+                  gap: 32px;
+                "
+              >
+                <!-- список вопросов -->
+                <div>
+                  <div class="row between" style="margin-bottom: 12px">
+                    <span class="small" style="font-weight: 600">Вопросы</span>
+                    <span class="tiny muted tabular">12 шт · 6 мин</span>
+                  </div>
+                  <div class="stack" style="gap: 8px">
+                    <div
+                      class="qrow"
+                      style="border-color: var(--primary); border-width: 2px"
+                    >
+                      <span class="grip" aria-hidden="true">⠿</span>
+                      <span class="qnum tabular">1</span>
+                      <span class="small" style="flex: 1"
+                        >В каком году пал Западный…</span
+                      >
+                      <span class="tiny muted tabular">20с</span>
+                    </div>
+                    <div class="qrow">
+                      <span class="grip" aria-hidden="true">⠿</span>
+                      <span class="qnum tabular">2</span>
+                      <span class="small" style="flex: 1"
+                        >Кто изображён на этой монете?</span
+                      >
+                      <span class="tiny muted tabular">30с</span>
+                    </div>
+                    <div class="qrow">
+                      <span class="grip" aria-hidden="true">⠿</span>
+                      <span class="qnum tabular">3</span>
+                      <span class="small" style="flex: 1"
+                        >Выберите все города империи</span
+                      >
+                      <span class="tiny muted tabular">45с</span>
+                    </div>
+                    <div
+                      class="qrow"
+                      style="
+                        border-color: var(--destructive);
+                        border-style: dashed;
+                      "
+                    >
+                      <span class="grip" aria-hidden="true">⠿</span>
+                      <span class="qnum tabular">4</span>
+                      <span class="small" style="flex: 1"
+                        >Без правильного ответа</span
+                      >
+                      <span class="badge badge-danger tiny">!</span>
+                    </div>
+                  </div>
+                  <button
+                    class="btn btn-secondary btn-block"
+                    style="margin-top: 12px"
+                  >
+                    Добавить вопрос
+                  </button>
+                </div>
+
+                <!-- редактор вопроса -->
+                <div class="card">
+                  <div class="row between" style="margin-bottom: 20px">
+                    <div class="row">
+                      <span class="badge">Вопрос 1</span>
+                      <span class="badge">Один ответ</span>
+                    </div>
+                    <button class="btn btn-ghost small">Удалить</button>
+                  </div>
+
+                  <div class="field">
+                    <label for="q-text">Текст вопроса</label>
+                    <input
+                      id="q-text"
+                      class="input"
+                      value="В каком году пал Западный Рим?"
+                    />
+                  </div>
+
+                  <div class="grid-2" style="gap: 16px">
+                    <div class="field">
+                      <label for="q-time">Время на ответ</label>
+                      <input
+                        id="q-time"
+                        class="input tabular"
+                        value="20 секунд"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="q-pts">Баллы</label>
+                      <input id="q-pts" class="input tabular" value="1000" />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label>Изображение</label>
+                    <div
+                      style="
+                        border: 1px dashed var(--border);
+                        border-radius: var(--r-field);
+                        padding: 24px;
+                        text-align: center;
+                      "
+                      class="muted small"
+                    >
+                      Перетащите файл или нажмите, чтобы выбрать
+                    </div>
+                  </div>
+
+                  <div class="divider"></div>
+
+                  <p
+                    class="small"
+                    style="font-weight: 600; margin-bottom: 12px"
+                  >
+                    Варианты ответа
+                  </p>
+                  <div class="stack" style="gap: 8px">
+                    <div class="row">
+                      <span
+                        style="
+                          width: 12px;
+                          height: 40px;
+                          border-radius: 4px;
+                          background: var(--answer-1);
+                        "
+                      ></span>
+                      <input class="input" value="410" style="flex: 1" />
+                      <label class="row tiny"
+                        ><input type="radio" name="ok" /> верный</label
+                      >
+                    </div>
+                    <div class="row">
+                      <span
+                        style="
+                          width: 12px;
+                          height: 40px;
+                          border-radius: 4px;
+                          background: var(--answer-2);
+                        "
+                      ></span>
+                      <input class="input" value="476" style="flex: 1" />
+                      <label class="row tiny"
+                        ><input type="radio" name="ok" checked /> верный</label
+                      >
+                    </div>
+                    <div class="row">
+                      <span
+                        style="
+                          width: 12px;
+                          height: 40px;
+                          border-radius: 4px;
+                          background: var(--answer-3);
+                        "
+                      ></span>
+                      <input class="input" value="527" style="flex: 1" />
+                      <label class="row tiny"
+                        ><input type="radio" name="ok" /> верный</label
+                      >
+                    </div>
+                    <div class="row">
+                      <span
+                        style="
+                          width: 12px;
+                          height: 40px;
+                          border-radius: 4px;
+                          background: var(--answer-4);
+                        "
+                      ></span>
+                      <input class="input" value="632" style="flex: 1" />
+                      <label class="row tiny"
+                        ><input type="radio" name="ok" /> верный</label
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Цвет варианта в редакторе совпадает с цветом плитки у участника —
+            организатор видит игру такой, какой её увидят игроки. Вопрос без
+            правильного ответа подсвечен в списке сразу.
+          </p>
+        </div>
+
+        <!-- ОТЧЁТ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Отчёт по проведённой игре · 900px</div>
+          <div class="frame f-wide">
+            <div class="appbar">
+              <span class="logo">QuizVK</span>
+              <button class="btn btn-secondary">Скачать CSV</button>
+            </div>
+            <div class="pad-lg">
+              <h1 style="font-size: 26px">Древний Рим</h1>
+              <p class="muted small" style="margin: 8px 0 24px">
+                28 июля 2026, 14:30 · 18 участников · 12 вопросов
+              </p>
+
+              <div class="grid-3" style="margin-bottom: 32px">
+                <div class="card">
+                  <p class="tiny muted">Средний балл</p>
+                  <p class="display tabular" style="font-size: 32px">7 240</p>
+                </div>
+                <div class="card">
+                  <p class="tiny muted">Верных ответов</p>
+                  <p class="display tabular" style="font-size: 32px">63%</p>
+                </div>
+                <div class="card">
+                  <p class="tiny muted">Среднее время ответа</p>
+                  <p class="display tabular" style="font-size: 32px">8,4 с</p>
+                </div>
+              </div>
+
+              <h2 style="font-size: 20px; margin-bottom: 12px">По вопросам</h2>
+              <div class="stack" style="gap: 8px">
+                <div class="qrow">
+                  <span class="qnum tabular">1</span>
+                  <span class="small" style="flex: 1"
+                    >В каком году пал Западный Рим?</span
+                  >
+                  <span class="badge badge-success tabular">89% верно</span>
+                  <span class="tiny muted tabular">6,2 с</span>
+                </div>
+                <div class="qrow">
+                  <span class="qnum tabular">2</span>
+                  <span class="small" style="flex: 1"
+                    >Кто изображён на этой монете?</span
+                  >
+                  <span class="badge badge-danger tabular">22% верно</span>
+                  <span class="tiny muted tabular">14,8 с</span>
+                </div>
+                <div class="qrow">
+                  <span class="qnum tabular">3</span>
+                  <span class="small" style="flex: 1"
+                    >Выберите все города империи</span
+                  >
+                  <span class="badge tabular">54% верно</span>
+                  <span class="tiny muted tabular">19,1 с</span>
+                </div>
+              </div>
+              <p class="frame-note" style="max-width: none">
+                Вопросы с долей верных ответов ниже 30% помечены — обычно это
+                означает опечатку в формулировке, а не сложность.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

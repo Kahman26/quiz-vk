@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuizVK — прототипы: вход и главная</title>
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <div class="board">
+      <header>
+        <h1>Главная, вход, подключение к игре</h1>
+        <p class="muted">
+          Прототипы этапа 1. Токены синхронизированы с приложением.
+        </p>
+      </header>
+
+      <div class="frames">
+        <!-- ГЛАВНАЯ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Главная · 1280px</div>
+          <div class="frame f-desktop">
+            <div class="appbar">
+              <span class="logo">QuizVK</span>
+              <div class="row">
+                <button class="btn btn-ghost">Войти</button>
+                <button class="btn btn-primary">Создать квиз</button>
+              </div>
+            </div>
+
+            <div class="pad-lg" style="padding-top: 64px">
+              <div class="grid-2" style="align-items: center; gap: 48px">
+                <div>
+                  <h1 style="font-size: 56px">
+                    Квизы, в которые играют вместе
+                  </h1>
+                  <p style="font-size: 20px; margin-top: 16px" class="muted">
+                    Соберите вопросы, запустите комнату и покажите результаты на
+                    экране. Участники подключаются с телефона по коду — без
+                    установки приложений.
+                  </p>
+                  <div class="row" style="margin-top: 32px">
+                    <button class="btn btn-accent btn-lg">Создать квиз</button>
+                    <button class="btn btn-secondary btn-lg">
+                      Посмотреть демо
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Вход по коду вынесен на первый экран: это самый частый сценарий -->
+                <div class="card" style="padding: 32px">
+                  <h2 style="font-size: 24px">Присоединиться к игре</h2>
+                  <p class="small muted" style="margin: 8px 0 20px">
+                    Введите код с экрана ведущего
+                  </p>
+                  <label class="field">
+                    <label for="code-hero">Код комнаты</label>
+                    <input
+                      id="code-hero"
+                      class="input input-code tabular"
+                      value="847 213"
+                      inputmode="numeric"
+                    />
+                  </label>
+                  <button class="btn btn-primary btn-lg btn-block">
+                    Присоединиться
+                  </button>
+                </div>
+              </div>
+
+              <div class="divider" style="margin-top: 64px"></div>
+
+              <div class="grid-3">
+                <div>
+                  <h3 style="font-size: 20px">Вопросы любого вида</h3>
+                  <p class="small muted" style="margin-top: 8px">
+                    Текст или картинка, один или несколько правильных ответов,
+                    своё время на каждый вопрос.
+                  </p>
+                </div>
+                <div>
+                  <h3 style="font-size: 20px">Синхронно у всех</h3>
+                  <p class="small muted" style="margin-top: 8px">
+                    Вопрос появляется у всех одновременно, ответ принимается
+                    только пока идёт таймер.
+                  </p>
+                </div>
+                <div>
+                  <h3 style="font-size: 20px">Результаты сразу</h3>
+                  <p class="small muted" style="margin-top: 8px">
+                    Лидерборд между вопросами, подиум в конце и история всех игр
+                    в личном кабинете.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Поле кода — на первом экране, а не за кнопкой «Войти»: подключение к
+            игре нужно чаще, чем регистрация, и участник обычно спешит.
+          </p>
+        </div>
+
+        <!-- ВХОД -->
+        <div class="frame-wrap">
+          <div class="frame-label">Вход · 375px</div>
+          <div class="frame f-mobile">
+            <div class="appbar"><span class="logo">QuizVK</span></div>
+            <div class="pad">
+              <h1 style="font-size: 28px; margin-bottom: 24px">Вход</h1>
+              <div class="card">
+                <div class="field">
+                  <label for="l-mail">Почта</label>
+                  <input
+                    id="l-mail"
+                    class="input"
+                    type="email"
+                    value="anna@example.com"
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="field">
+                  <label for="l-pass">Пароль</label>
+                  <input
+                    id="l-pass"
+                    class="input"
+                    type="password"
+                    value="••••••••"
+                    autocomplete="current-password"
+                  />
+                  <p class="hint">Показать пароль — иконкой в поле</p>
+                </div>
+                <button
+                  class="btn btn-primary btn-block"
+                  style="margin-top: 8px"
+                >
+                  Войти
+                </button>
+                <p
+                  class="small muted"
+                  style="margin-top: 16px; text-align: center"
+                >
+                  Нет аккаунта?
+                  <a href="#" style="color: var(--primary)"
+                    >Зарегистрироваться</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- РЕГИСТРАЦИЯ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Регистрация · 375px</div>
+          <div class="frame f-mobile">
+            <div class="appbar"><span class="logo">QuizVK</span></div>
+            <div class="pad">
+              <h1 style="font-size: 28px; margin-bottom: 24px">Регистрация</h1>
+              <div class="card">
+                <div class="field">
+                  <label for="r-name">Имя</label>
+                  <input id="r-name" class="input" value="Анна" />
+                </div>
+                <div class="field">
+                  <label for="r-mail">Почта</label>
+                  <input
+                    id="r-mail"
+                    class="input"
+                    type="email"
+                    value="anna@example.com"
+                  />
+                </div>
+                <div class="field">
+                  <label for="r-pass">Пароль</label>
+                  <input
+                    id="r-pass"
+                    class="input"
+                    type="password"
+                    value="••••••••"
+                  />
+                  <p class="hint">Не короче 8 символов</p>
+                </div>
+
+                <fieldset style="border: 0; margin-bottom: 16px">
+                  <legend
+                    style="
+                      font-size: 14px;
+                      font-weight: 600;
+                      margin-bottom: 8px;
+                    "
+                  >
+                    Как будете пользоваться
+                  </legend>
+                  <div class="stack" style="gap: 8px">
+                    <label
+                      class="row"
+                      style="
+                        padding: 12px;
+                        border: 2px solid var(--primary);
+                        border-radius: var(--r-field);
+                        background: var(--surface-raised);
+                      "
+                    >
+                      <input type="radio" name="role" checked />
+                      <span>
+                        <strong>Провожу квизы</strong>
+                        <span class="tiny muted" style="display: block"
+                          >Создание вопросов и запуск игр</span
+                        >
+                      </span>
+                    </label>
+                    <label
+                      class="row"
+                      style="
+                        padding: 12px;
+                        border: 1px solid var(--border);
+                        border-radius: var(--r-field);
+                      "
+                    >
+                      <input type="radio" name="role" />
+                      <span>
+                        <strong>Участвую</strong>
+                        <span class="tiny muted" style="display: block"
+                          >Подключение по коду и история игр</span
+                        >
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <button class="btn btn-primary btn-block">
+                  Создать аккаунт
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Роль выбирается карточками, а не выпадающим списком: выбор влияет на
+            весь дальнейший интерфейс, поэтому обе опции должны быть видны сразу
+            с пояснением.
+          </p>
+        </div>
+
+        <!-- ВВОД НИКНЕЙМА -->
+        <div class="frame-wrap">
+          <div class="frame-label">Никнейм перед входом в игру · 375px</div>
+          <div class="frame f-mobile">
+            <div class="appbar">
+              <span class="logo">QuizVK</span>
+              <span class="badge tabular">Комната 847 213</span>
+            </div>
+            <div class="pad" style="padding-top: 64px">
+              <h1 style="font-size: 28px">Как вас показывать?</h1>
+              <p class="muted" style="margin: 8px 0 24px">
+                Имя увидят ведущий и другие участники
+              </p>
+              <div class="field">
+                <label for="nick">Никнейм</label>
+                <input id="nick" class="input" value="Анна" maxlength="20" />
+                <p class="hint">До 20 символов</p>
+              </div>
+              <button class="btn btn-accent btn-lg btn-block">
+                Войти в игру
+              </button>
+
+              <div class="divider"></div>
+              <p class="tiny muted">
+                Чтобы игра сохранилась в историю, войдите в аккаунт. Без входа
+                результат будет виден только до конца игры.
+              </p>
+            </div>
+          </div>
+          <p class="frame-note">
+            Гостевой вход не блокируется, но последствие названо честно и до
+            начала игры, а не после неё.
+          </p>
+        </div>
+
+        <!-- ОШИБКА КОДА -->
+        <div class="frame-wrap">
+          <div class="frame-label">Ошибка кода · 375px</div>
+          <div class="frame f-mobile">
+            <div class="appbar"><span class="logo">QuizVK</span></div>
+            <div class="pad" style="padding-top: 64px">
+              <h1 style="font-size: 28px">Присоединиться</h1>
+              <div class="field" style="margin-top: 24px">
+                <label for="code-err">Код комнаты</label>
+                <input
+                  id="code-err"
+                  class="input input-code tabular"
+                  value="123 456"
+                  style="border-color: var(--destructive); border-width: 2px"
+                  aria-describedby="code-err-msg"
+                />
+                <p
+                  id="code-err-msg"
+                  class="hint"
+                  style="color: var(--destructive); font-weight: 600"
+                  role="alert"
+                >
+                  Комната с таким кодом не найдена. Проверьте код на экране
+                  ведущего — он из шести цифр.
+                </p>
+              </div>
+              <button class="btn btn-primary btn-lg btn-block">
+                Присоединиться
+              </button>
+            </div>
+          </div>
+          <p class="frame-note">
+            Сообщение об ошибке называет причину и способ исправить, а не просто
+            «неверный код».
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

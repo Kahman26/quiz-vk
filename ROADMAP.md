@@ -63,9 +63,11 @@ quiz-vk/
 │  └─ lib/                   # prisma, auth, zod-схемы, утилиты
 ├─ server.ts                 # точка входа: Next + Socket.IO
 ├─ design-system/
-│  ├─ MASTER.md              # источник правды по дизайну (генерирует ui-ux-pro-max)
-│  └─ pages/                 # отклонения для отдельных экранов (play, host, leaderboard)
-└─ design/                   # HTML-прототипы экранов для переноса в Figma
+│  ├─ user-flow.md           # сценарии обеих ролей + диаграммы для Miro
+│  └─ quizvk/
+│     ├─ MASTER.md           # источник правды по дизайну
+│     └─ pages/              # отклонения: play, host, leaderboard
+└─ public/design/            # HTML-прототипы экранов, отдаются по URL для html.to.design
 ```
 
 ---
@@ -159,12 +161,15 @@ LOBBY ──host:start──> QUESTION ──таймаут | все ответ�
 
 ### Этап 1 — Проектирование интерфейса
 
-- [ ] User flow обеих ролей текстом → перенос в Miro
-- [ ] Сгенерировать и закоммитить `design-system/MASTER.md` через `ui-ux-pro-max --persist` (раздел 8)
-- [ ] Перенести токены в `globals.css`, подключить Russo One + Onest через `next/font` (кириллица — раздел 8)
-- [ ] Оверрайды для игровых экранов в `design-system/pages/` (play, host, leaderboard)
-- [ ] HTML-прототипы всех экранов в `design/` → импорт в Figma (плагин html.to.design)
-- **Готово когда:** есть публичные ссылки на Miro и Figma, а токены из MASTER.md реально применяются в коде
+- [x] User flow обеих ролей + нештатные ветки → `design-system/user-flow.md`
+- [x] `design-system/quizvk/MASTER.md` через `ui-ux-pro-max --persist`, с проверкой и правками
+- [x] Токены в `globals.css`, Russo One + Onest через `next/font` с кириллицей
+- [x] Оверрайды игровых экранов: `pages/play.md`, `pages/host.md`, `pages/leaderboard.md`
+- [x] HTML-прототипы 20 экранов в `public/design/`, доступны по URL
+- [ ] Перенести диаграммы из `user-flow.md` в Miro → публичная ссылка _(нужен аккаунт)_
+- [ ] Импортировать прототипы в Figma плагином html.to.design → публичная ссылка _(нужен аккаунт)_
+- **Готово когда:** есть публичные ссылки на Miro и Figma для приложения к записке.
+  Остальное сделано: токены применяются в коде, контрасты проверены расчётом
 
 ### Этап 2 — Схема БД
 

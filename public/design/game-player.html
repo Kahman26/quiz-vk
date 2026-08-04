@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuizVK — прототипы: экран участника</title>
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <div class="board">
+      <header>
+        <h1>Экран участника</h1>
+        <p class="muted">
+          Только мобильный. Правила экрана — design-system/quizvk/pages/play.md
+        </p>
+      </header>
+
+      <div class="frames">
+        <!-- ОЖИДАНИЕ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Ожидание старта</div>
+          <div class="frame f-mobile">
+            <div class="appbar">
+              <span class="logo">QuizVK</span>
+              <span class="badge tabular">847 213</span>
+            </div>
+            <div
+              class="pad"
+              style="display: grid; place-items: center; min-height: 640px"
+            >
+              <div style="text-align: center">
+                <p class="muted small">Вы в игре как</p>
+                <p class="display" style="font-size: 32px; margin: 8px 0 24px">
+                  Анна
+                </p>
+                <p class="muted">Ждём, когда ведущий начнёт</p>
+                <p class="tiny muted" style="margin-top: 24px">
+                  Уже подключились: <span class="tabular">18 человек</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ВОПРОС -->
+        <div class="frame-wrap">
+          <div class="frame-label">Вопрос активен</div>
+          <div class="frame f-mobile">
+            <div class="pad" style="padding-bottom: 12px">
+              <div class="row between" style="margin-bottom: 8px">
+                <span class="badge tabular">2 / 12</span>
+                <span class="badge tabular">4 место · 5 340</span>
+              </div>
+              <div class="timer" style="margin-bottom: 12px">
+                <span style="width: 47%"></span>
+              </div>
+              <p class="small" style="font-weight: 600">
+                Кто изображён на этой монете?
+              </p>
+            </div>
+
+            <div class="pad" style="padding-top: 0">
+              <div class="tiles">
+                <button class="tile t1">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 4 L29 28 H3 Z" fill="currentColor" />
+                  </svg>
+                  Юлий Цезарь
+                </button>
+                <button class="tile t2">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 3 L29 16 L16 29 L3 16 Z" fill="currentColor" />
+                  </svg>
+                  Октавиан Август
+                </button>
+                <button class="tile t3">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <circle cx="16" cy="16" r="13" fill="currentColor" />
+                  </svg>
+                  Нерон
+                </button>
+                <button class="tile t4">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="24"
+                      height="24"
+                      rx="3"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  Траян
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Текст вопроса сокращён до одной строки — полностью он крупно показан
+            на экране ведущего. Плитки занимают почти всю высоту, форма
+            дублирует цвет.
+          </p>
+        </div>
+
+        <!-- ОТВЕТ ПРИНЯТ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Ответ отправлен</div>
+          <div class="frame f-mobile">
+            <div class="pad" style="padding-bottom: 12px">
+              <div class="row between" style="margin-bottom: 8px">
+                <span class="badge tabular">2 / 12</span>
+                <span class="badge badge-success">Ответ принят</span>
+              </div>
+              <div class="timer warn" style="margin-bottom: 12px">
+                <span style="width: 18%"></span>
+              </div>
+              <p class="small muted">Ждём остальных…</p>
+            </div>
+
+            <div class="pad" style="padding-top: 0">
+              <div class="tiles">
+                <button class="tile t1 dim">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 4 L29 28 H3 Z" fill="currentColor" />
+                  </svg>
+                  Юлий Цезарь
+                </button>
+                <button class="tile t2 picked">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 3 L29 16 L16 29 L3 16 Z" fill="currentColor" />
+                  </svg>
+                  Октавиан Август
+                </button>
+                <button class="tile t3 dim">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <circle cx="16" cy="16" r="13" fill="currentColor" />
+                  </svg>
+                  Нерон
+                </button>
+                <button class="tile t4 dim">
+                  <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="4"
+                      y="4"
+                      width="24"
+                      height="24"
+                      rx="3"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  Траян
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Подтверждение показывается сразу по нажатию, не дожидаясь сервера —
+            иначе при задержке участник жмёт второй раз. Последние секунды
+            таймер краснеет, но не мигает.
+          </p>
+        </div>
+
+        <!-- РЕЗУЛЬТАТ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Результат: верно</div>
+          <div class="frame f-mobile">
+            <div
+              class="pad"
+              style="
+                display: grid;
+                place-items: center;
+                min-height: 700px;
+                background: var(--success);
+                color: #fff;
+              "
+            >
+              <div style="text-align: center">
+                <svg
+                  width="72"
+                  height="72"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 6L9 17l-5-5"
+                    stroke="#fff"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <p class="display" style="font-size: 36px; margin: 16px 0 8px">
+                  Верно!
+                </p>
+                <p class="display tabular" style="font-size: 48px">+ 870</p>
+                <p style="margin-top: 24px; opacity: 0.9">
+                  4 место → <strong>2 место</strong>
+                </p>
+                <p class="small" style="margin-top: 8px; opacity: 0.8">
+                  Ответили за 3,1 с
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- НЕ УСПЕЛИ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Результат: не успели</div>
+          <div class="frame f-mobile">
+            <div
+              class="pad"
+              style="display: grid; place-items: center; min-height: 700px"
+            >
+              <div style="text-align: center">
+                <span class="badge" style="margin-bottom: 16px"
+                  >Время вышло</span
+                >
+                <p class="display" style="font-size: 32px; margin-bottom: 8px">
+                  Не успели
+                </p>
+                <p class="muted">Ответ не был отправлен, баллы не начислены</p>
+                <p class="tabular" style="margin-top: 24px; font-weight: 700">
+                  Верный ответ: Октавиан Август
+                </p>
+                <p class="small muted" style="margin-top: 24px">
+                  4 место · 5 340 баллов
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="frame-note">
+            Отдельное состояние от «ответили неверно»: причина разная, и
+            участнику важно понимать, что он не ошибся, а не успел.
+          </p>
+        </div>
+
+        <!-- РЕКОННЕКТ -->
+        <div class="frame-wrap">
+          <div class="frame-label">Потеря связи</div>
+          <div class="frame f-mobile">
+            <div class="pad" style="padding-bottom: 12px">
+              <div class="row between" style="margin-bottom: 8px">
+                <span class="badge tabular">2 / 12</span>
+                <span class="badge badge-danger">Нет сети</span>
+              </div>
+              <div class="timer"><span style="width: 30%"></span></div>
+            </div>
+            <div
+              class="pad"
+              style="display: grid; place-items: center; min-height: 560px"
+            >
+              <div style="text-align: center">
+                <p class="display" style="font-size: 24px; margin-bottom: 12px">
+                  Переподключаемся…
+                </p>
+                <p class="muted small">
+                  Ваши баллы сохранены. Как только связь вернётся, вы продолжите
+                  с текущего вопроса.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
