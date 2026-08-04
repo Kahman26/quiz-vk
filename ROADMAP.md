@@ -74,29 +74,40 @@ quiz-vk/
 
 ## 3. Модель данных
 
+Реализована на этапе 2. Актуальная схема — `prisma/schema.prisma`,
+ER-диаграмма и обоснование решений — **[docs/database.md](docs/database.md)**.
+
 ```
-User            id, email, passwordHash, name, avatar, role(ORGANIZER|PARTICIPANT), createdAt
+User            id, email, passwordHash, name, avatarUrl, role(ORGANIZER|PARTICIPANT)
 Category        id, name, slug, icon
 Quiz            id, ownerId→User, title, description, coverImage, categoryId→Category,
-                isPublic, createdAt, updatedAt
-QuizSettings    quizId→Quiz, defaultTimeLimit, shuffleQuestions, shuffleOptions,
+                isPublic, archivedAt
+QuizSettings    quizId→Quiz, defaultTimeLimitSec, shuffleQuestions, shuffleOptions,
                 allowGuests, showLeaderboardBetweenQuestions, pointsMode(STANDARD|NO_TIME_BONUS)
 Question        id, quizId→Quiz, order, type(SINGLE|MULTIPLE|TEXT), text, imageUrl,
-                timeLimitSec, basePoints
+                timeLimitSec, basePoints            UNIQUE(quizId, order)
 AnswerOption    id, questionId→Question, order, text, imageUrl, isCorrect
+                                                    UNIQUE(questionId, order)
 
-GameSession     id, quizId→Quiz, hostId→User, code(6 знаков, уникален среди активных),
-                status(LOBBY|QUESTION|REVEAL|LEADERBOARD|FINISHED),
-                currentQuestionIndex, questionStartedAt, startedAt, endedAt
-Participant     id, sessionId→GameSession, userId→User?, nickname, score, isConnected, joinedAt
-Answer          id, participantId→Participant, questionId→Question, selectedOptionIds[],
-                textAnswer, isCorrect, pointsAwarded, responseTimeMs, answeredAt
-                UNIQUE(participantId, questionId)  ← защита от двойной отправки
+GameSession     id, quizId→Quiz, hostId→User, code(6 цифр, UNIQUE), status,
+                currentQuestionIndex, questionStartedAt, quizSnapshot, startedAt, endedAt
+Participant     id, sessionId→GameSession, userId→User?, nickname, score, isConnected
+                                                    UNIQUE(sessionId, nickname)
+Answer          id, participantId→Participant, questionId→Question, textAnswer,
+                isCorrect, pointsAwarded, responseTimeMs, answeredAt
+                                                    UNIQUE(participantId, questionId)
+AnswerSelection answerId→Answer, optionId→AnswerOption    PK(answerId, optionId)
 ```
 
-`Participant.userId` необязателен: гость играет по никнейму, но история сохраняется только
-для залогиненных. `UNIQUE(participantId, questionId)` делает приём ответа идемпотентным —
-повторная отправка при лагах не удвоит баллы.
+Три отличия от исходного черновика, появившиеся при реализации:
+
+- **`AnswerSelection` вместо массива `selectedOptionIds`.** Распределение ответов по
+  вариантам на экране итогов — это группировка с подсчётом; по массиву её пришлось бы
+  делать в приложении, вычитывая все ответы. Плюс массив не даёт внешнего ключа.
+- **`quizSnapshot` у сессии.** Копия вопросов на момент запуска. Правка формулировки
+  после игры иначе меняла бы отчёт задним числом.
+- **`archivedAt` у квиза и `onDelete: Restrict` на историю.** Квиз и вопросы, по которым
+  уже играли, удалить нельзя — иначе разваливается история, которую требует ТЗ.
 
 ---
 
@@ -171,12 +182,14 @@ LOBBY ──host:start──> QUESTION ──таймаут | все ответ�
 - **Готово когда:** есть публичные ссылки на Miro и Figma для приложения к записке.
   Остальное сделано: токены применяются в коде, контрасты проверены расчётом
 
-### Этап 2 — Схема БД
+### Этап 2 — Схема БД ✅
 
-- [ ] Полная `schema.prisma` по разделу 3, миграции
-- [ ] Сиды: категории и демонстрационный квиз на 10 вопросов
-- [ ] ERD-диаграмма (mermaid) для пояснительной записки
-- **Готово когда:** `prisma studio` показывает заполненную демо-базу
+- [x] Полная `schema.prisma`: 10 моделей, 4 перечисления, миграция `full_schema`
+- [x] Сиды: 8 категорий, 4 пользователя, демо-квиз «Древний Рим» на 10 вопросов
+      всех трёх типов; повторный запуск не плодит дубликаты
+- [x] ERD-диаграмма и обоснование решений — [docs/database.md](docs/database.md)
+- **Готово:** данные в Neon, проверены запросом — у каждого вопроса есть верный
+  ответ, у SINGLE ровно один, порядок вопросов без дыр
 
 ### Этап 3 — Авторизация и кабинеты
 

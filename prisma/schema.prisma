@@ -1,24 +1,255 @@
-// Модель БД QuizVK. Полная схема — этап 2 плана (см. ROADMAP.md, раздел 3).
-// Сейчас здесь только справочник категорий: этого достаточно, чтобы проверить
-// подключение к Neon первой миграцией, и это часть итоговой модели, а не заглушка.
+// Модель БД QuizVK. Пояснения к решениям — docs/database.md
+// URL подключения задаются в prisma.config.ts (требование Prisma 7)
 
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
 
-// URL подключения задаются в prisma.config.ts (требование Prisma 7)
 datasource db {
   provider = "postgresql"
 }
 
+// ─────────────────────────── Пользователи ───────────────────────────
+
+enum Role {
+  ORGANIZER
+  PARTICIPANT
+}
+
+model User {
+  id           String  @id @default(cuid())
+  email        String  @unique
+  passwordHash String
+  name         String
+  avatarUrl    String?
+  role         Role    @default(PARTICIPANT)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quizzes        Quiz[]
+  hostedGames    GameSession[]
+  participations Participant[]
+
+  @@map("users")
+}
+
+// ─────────────────────────── Контент квиза ───────────────────────────
+
 model Category {
-  id   String @id @default(cuid())
+  id   String  @id @default(cuid())
   name String
-  slug String @unique
+  slug String  @unique
   icon String?
 
   createdAt DateTime @default(now())
 
+  quizzes Quiz[]
+
   @@map("categories")
+}
+
+model Quiz {
+  id          String  @id @default(cuid())
+  title       String
+  description String?
+  coverImage  String?
+  isPublic    Boolean @default(false)
+
+  ownerId    String
+  categoryId String?
+
+  // Вместо удаления — архивация: квиз, который уже проводили, удалить нельзя,
+  // иначе развалится история игр (см. onDelete на GameSession)
+  archivedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  owner     User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  category  Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  settings  QuizSettings?
+  questions Question[]
+  sessions  GameSession[]
+
+  @@index([ownerId])
+  @@index([categoryId])
+  @@map("quizzes")
+}
+
+enum PointsMode {
+  /// Баллы зависят от скорости ответа
+  STANDARD
+  /// Все, кто ответил верно, получают одинаково
+  NO_TIME_BONUS
+}
+
+model QuizSettings {
+  quizId String @id
+
+  defaultTimeLimitSec             Int        @default(20)
+  shuffleQuestions                Boolean    @default(false)
+  shuffleOptions                  Boolean    @default(true)
+  allowGuests                     Boolean    @default(true)
+  showLeaderboardBetweenQuestions Boolean    @default(true)
+  pointsMode                      PointsMode @default(STANDARD)
+
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@map("quiz_settings")
+}
+
+enum QuestionType {
+  /// Один верный вариант
+  SINGLE
+  /// Несколько верных вариантов, частичный зачёт
+  MULTIPLE
+  /// Свободный ввод; допустимые написания хранятся как варианты с isCorrect = true
+  TEXT
+}
+
+model Question {
+  id     String @id @default(cuid())
+  quizId String
+
+  order        Int
+  type         QuestionType @default(SINGLE)
+  text         String
+  imageUrl     String?
+  timeLimitSec Int          @default(20)
+  basePoints   Int          @default(1000)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quiz    Quiz           @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options AnswerOption[]
+  answers Answer[]
+
+  @@unique([quizId, order])
+  @@map("questions")
+}
+
+model AnswerOption {
+  id         String @id @default(cuid())
+  questionId String
+
+  order     Int
+  text      String
+  imageUrl  String?
+  isCorrect Boolean @default(false)
+
+  question   Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selections AnswerSelection[]
+
+  @@unique([questionId, order])
+  @@map("answer_options")
+}
+
+// ─────────────────────────── Игровая сессия ───────────────────────────
+
+enum SessionStatus {
+  LOBBY
+  QUESTION
+  REVEAL
+  LEADERBOARD
+  FINISHED
+}
+
+model GameSession {
+  id     String @id @default(cuid())
+  quizId String
+  hostId String
+
+  /// Шестизначный код комнаты. Уникален глобально, а не среди активных:
+  /// частичные уникальные индексы Prisma не поддерживает, а 900 000 комбинаций
+  /// с запасом хватает — переиспользование кодов не требуется.
+  code String @unique
+
+  status               SessionStatus @default(LOBBY)
+  currentQuestionIndex Int           @default(0)
+
+  /// Момент показа текущего вопроса. Время ответа считается от него серверными
+  /// часами — присланное клиентом время игнорируется.
+  questionStartedAt DateTime?
+
+  /// Копия вопросов и вариантов на момент запуска. Отчёт по прошедшей игре
+  /// строится по ней, поэтому правка формулировок в квизе не меняет историю задним числом.
+  quizSnapshot Json
+
+  createdAt DateTime  @default(now())
+  startedAt DateTime?
+  endedAt   DateTime?
+
+  // Restrict, а не Cascade: удаление квиза не должно стирать проведённые игры
+  quiz         Quiz          @relation(fields: [quizId], references: [id], onDelete: Restrict)
+  host         User          @relation(fields: [hostId], references: [id], onDelete: Restrict)
+  participants Participant[]
+
+  @@index([quizId])
+  @@index([hostId])
+  @@index([status])
+  @@map("game_sessions")
+}
+
+model Participant {
+  id        String  @id @default(cuid())
+  sessionId String
+  /// null у гостей: играть можно без аккаунта, но в историю попадут только вошедшие
+  userId    String?
+
+  nickname    String
+  score       Int     @default(0)
+  isConnected Boolean @default(true)
+
+  joinedAt DateTime  @default(now())
+  leftAt   DateTime?
+
+  session GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  answers Answer[]
+
+  // Одинаковые никнеймы в одной комнате запрещены — при совпадении добавляем цифру
+  @@unique([sessionId, nickname])
+  @@index([userId])
+  @@map("participants")
+}
+
+model Answer {
+  id            String @id @default(cuid())
+  participantId String
+  questionId    String
+
+  /// Для вопросов типа TEXT; для остальных null
+  textAnswer     String?
+  isCorrect      Boolean
+  pointsAwarded  Int
+  /// Считается сервером: answeredAt − questionStartedAt
+  responseTimeMs Int
+
+  answeredAt DateTime @default(now())
+
+  participant Participant       @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  // Restrict: вопрос, на который уже отвечали, нельзя удалить — иначе пропадёт история
+  question    Question          @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  selections  AnswerSelection[]
+
+  /// Защита от двойного начисления: повторная отправка при лагах не создаст второй ответ
+  @@unique([participantId, questionId])
+  @@index([questionId])
+  @@map("answers")
+}
+
+/// Выбранные варианты. Отдельной таблицей, а не массивом id внутри Answer:
+/// нужен внешний ключ и группировка при подсчёте распределения ответов на экране итогов.
+model AnswerSelection {
+  answerId String
+  optionId String
+
+  answer Answer       @relation(fields: [answerId], references: [id], onDelete: Cascade)
+  option AnswerOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@id([answerId, optionId])
+  @@index([optionId])
+  @@map("answer_selections")
 }
