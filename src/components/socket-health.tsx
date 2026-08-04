@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Card } from "@/components/ui/card";
 import { getSocket } from "@/lib/socket-client";
 
 type Status = "connecting" | "online" | "offline";
@@ -9,6 +10,7 @@ export function SocketHealth() {
   const [status, setStatus] = useState<Status>("connecting");
   const [roundTripMs, setRoundTripMs] = useState<number | null>(null);
   const [clockSkewMs, setClockSkewMs] = useState<number | null>(null);
+  const [viewer, setViewer] = useState<string>("—");
 
   useEffect(() => {
     const socket = getSocket();
@@ -26,12 +28,10 @@ export function SocketHealth() {
     };
     const onDisconnect = () => setStatus("offline");
 
-    const onPong = ({
+    const onPong: Parameters<typeof socket.on<"health:pong">>[1] = ({
       serverTime,
       roundTripId,
-    }: {
-      serverTime: number;
-      roundTripId: string;
+      viewer: who,
     }) => {
       const started = sentAt.get(roundTripId);
       if (started === undefined) return;
@@ -42,6 +42,12 @@ export function SocketHealth() {
       // Расхождение часов клиента и сервера с поправкой на половину RTT.
       // На этапе 5 по нему будем корректировать отрисовку таймера вопроса.
       setClockSkewMs(Math.round(Date.now() - (serverTime + rtt / 2)));
+      // Кем сокет видит нас по куке — проверка, что сессия доехала до рукопожатия
+      setViewer(
+        who
+          ? `${who.name} (${who.role === "ORGANIZER" ? "организатор" : "участник"})`
+          : "гость",
+      );
     };
 
     socket.on("connect", onConnect);
@@ -66,27 +72,29 @@ export function SocketHealth() {
   };
 
   const dotColor: Record<Status, string> = {
-    connecting: "bg-amber-500",
-    online: "bg-emerald-500",
-    offline: "bg-red-500",
+    connecting: "bg-accent",
+    online: "bg-success",
+    offline: "bg-destructive",
   };
 
   return (
-    <div className="rounded-lg border border-black/10 p-4 dark:border-white/15">
+    <Card>
       <div className="flex items-center gap-2">
         <span
           className={`size-2.5 rounded-full ${dotColor[status]}`}
           aria-hidden
         />
-        <span className="font-medium">WebSocket — {label[status]}</span>
+        <span className="font-semibold">WebSocket — {label[status]}</span>
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm tabular-nums opacity-80">
+      <dl className="tabular text-muted-foreground mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
         <dt>Round-trip</dt>
         <dd>{roundTripMs === null ? "—" : `${roundTripMs} мс`}</dd>
         <dt>Расхождение часов</dt>
         <dd>{clockSkewMs === null ? "—" : `${clockSkewMs} мс`}</dd>
+        <dt>Сокет видит нас как</dt>
+        <dd>{viewer}</dd>
       </dl>
-    </div>
+    </Card>
   );
 }

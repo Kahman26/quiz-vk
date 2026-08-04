@@ -10,7 +10,12 @@
 export const SOCKET_PATH = "/api/socket";
 
 export interface ServerToClientEvents {
-  "health:pong": (payload: { serverTime: number; roundTripId: string }) => void;
+  "health:pong": (payload: {
+    serverTime: number;
+    roundTripId: string;
+    /** Кем сервер видит это соединение. null — гость. Определяется по куке сессии. */
+    viewer: { name: string; role: "ORGANIZER" | "PARTICIPANT" } | null;
+  }) => void;
 }
 
 export interface ClientToServerEvents {
