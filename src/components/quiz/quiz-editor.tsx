@@ -11,6 +11,7 @@ import {
   updateQuizMeta,
   updateQuizSettings,
 } from "@/app/(dashboard)/organizer/actions";
+import { startGame } from "@/app/(dashboard)/organizer/start-game";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/cn";
@@ -262,6 +263,14 @@ export function QuizEditor({
             disabled={problems.length > 0}
             title={
               problems.length > 0 ? "Сначала исправьте замечания" : undefined
+            }
+            onClick={() =>
+              startTransition(async () => {
+                // Готовность сервер проверяет ещё раз: блокировка кнопки
+                // спасает от опечатки, но не от запроса мимо интерфейса
+                const result = await startGame(quizId);
+                if (result?.error) setError(result.error);
+              })
             }
           >
             Запустить игру

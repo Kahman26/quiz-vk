@@ -2,14 +2,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth/session";
 
 /**
+ * В Next 16 middleware переименован в proxy — поведение то же.
+ *
  * Первый рубеж: не пускает неавторизованных в кабинеты и не даёт вошедшим
  * снова открыть форму входа. Проверка роли — уже в серверных компонентах
- * (requireRole), потому что middleware не должен ходить в базу.
+ * (requireRole), потому что здесь нельзя ходить в базу.
  */
 const PROTECTED = ["/organizer", "/me"];
 const GUEST_ONLY = ["/login", "/register"];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const session = await verifySession(

@@ -10,10 +10,19 @@ import {
   type ClientToServerEvents,
   type ServerToClientEvents,
 } from "@/lib/socket-events";
+import { registerHostHandlers } from "./handlers/host";
+import { registerPlayerHandlers } from "./handlers/player";
+import { getRoomByCode, startRoomCleanup } from "./room-manager";
 
-/** Что сервер знает о соединении. Гость — это `user: null`, а не отказ в подключении. */
+/**
+ * Что сервер знает о соединении. Всё это ставится на сервере и клиентом
+ * не переопределяется: иначе участник мог бы назваться ведущим.
+ */
 export interface SocketData {
   user: SessionPayload | null;
+  roomCode?: string;
+  participantId?: string;
+  isHost?: boolean;
 }
 
 export type QuizIoServer = Server<
@@ -38,7 +47,6 @@ export function createIoServer(httpServer: HttpServer): QuizIoServer {
    * Клиент не присылает свой id — иначе любой участник мог бы назваться чужим.
    *
    * Подключение без сессии не отклоняем: к игре можно присоединиться гостем.
-   * Права проверяются на каждом событии отдельно (этап 5).
    */
   io.use(async (socket, next) => {
     const token = readSessionCookie(socket.handshake.headers.cookie);
@@ -56,7 +64,20 @@ export function createIoServer(httpServer: HttpServer): QuizIoServer {
           : null,
       });
     });
+
+    registerHostHandlers(io, socket);
+    registerPlayerHandlers(io, socket);
+
+    socket.on("disconnect", () => {
+      // Отключение не выкидывает из игры: баллы и место сохраняются,
+      // человек возвращается по resume-токену
+      const room = socket.data.roomCode
+        ? getRoomByCode(socket.data.roomCode)
+        : undefined;
+      room?.detachSocket(socket.id);
+    });
   });
 
+  startRoomCleanup();
   return io;
 }
