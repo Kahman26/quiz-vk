@@ -1,0 +1,27 @@
+# Локальная база для разработки. Прод остаётся на Neon — см. .env.example.
+#
+# Порт 5433, а не 5432: на машине разработчика может быть установлен
+# собственный PostgreSQL, и занятый порт превращается в неочевидную ошибку
+# подключения вместо понятного сообщения.
+
+services:
+  db:
+    image: postgres:16
+    container_name: quizvk-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: quizvk
+      POSTGRES_PASSWORD: quizvk_local_dev
+      POSTGRES_DB: quizvk
+    ports:
+      - "5433:5432"
+    volumes:
+      - quizvk-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quizvk -d quizvk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  quizvk-pgdata:

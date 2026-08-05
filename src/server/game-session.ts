@@ -125,11 +125,16 @@ export class GameSession {
       ? shuffle(params.questions)
       : params.questions;
 
+    // У текстового вопроса «варианты» — это список допустимых написаний,
+    // а не плитки. Перемешивать их незачем: участник их не видит, зато
+    // ведущему на экране результата показывается первый из списка,
+    // и это должна быть основная формулировка, а не случайный синоним.
     this.questions = params.settings.shuffleOptions
-      ? questions.map((question) => ({
-          ...question,
-          options: shuffle(question.options),
-        }))
+      ? questions.map((question) =>
+          question.type === "TEXT"
+            ? question
+            : { ...question, options: shuffle(question.options) },
+        )
       : questions;
   }
 
