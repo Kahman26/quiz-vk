@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AppBar } from "@/components/app-bar";
+import { JoinByCode } from "@/components/game/join-by-code";
 import { SocketHealth } from "@/components/socket-health";
 import { Card } from "@/components/ui/card";
 import { getCurrentUser, dashboardPathFor } from "@/lib/auth/current-user";
@@ -33,6 +34,10 @@ export default async function Home() {
           Соберите вопросы, запустите комнату и покажите результаты на экране.
           Участники подключаются с телефона по коду.
         </p>
+
+        <div className="mt-8">
+          <JoinByCode />
+        </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
           {user ? (

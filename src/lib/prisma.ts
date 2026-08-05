@@ -11,7 +11,17 @@ function createPrismaClient() {
   }
 
   return new PrismaClient({
-    adapter: new PrismaPg({ connectionString }),
+    adapter: new PrismaPg({
+      connectionString,
+      // Живое соединение переживает провалы DNS: имя уже разрешено, и запрос
+      // не упирается в EAI_AGAIN. Наблюдали такие провалы прямо посреди игры.
+      // Но вечно держать соединения нельзя — оборванные тогда не вытесняются
+      // и пул залипает на мёртвых сокетах, поэтому оставляем умеренный простой.
+      max: 10,
+      idleTimeoutMillis: 30_000,
+      keepAlive: true,
+      connectionTimeoutMillis: 10_000,
+    }),
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 }
