@@ -32,8 +32,20 @@ const globalForPrisma = globalThis as unknown as {
   prisma: ReturnType<typeof createPrismaClient> | undefined;
 };
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+function getClient(): ReturnType<typeof createPrismaClient> {
+  globalForPrisma.prisma ??= createPrismaClient();
+  return globalForPrisma.prisma;
 }
+
+/**
+ * Клиент создаётся при первом обращении, а не при импорте модуля.
+ *
+ * На сборке образа переменных окружения нет — и раньше сборка падала на том,
+ * что Next импортировал этот модуль, собирая данные страниц. Отсутствие
+ * строки подключения должно ломать запрос к базе, а не саму сборку.
+ */
+export const prisma = new Proxy({} as ReturnType<typeof createPrismaClient>, {
+  get(_target, property, receiver) {
+    return Reflect.get(getClient(), property, receiver);
+  },
+});

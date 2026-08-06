@@ -18,7 +18,7 @@ export function LogoutButton() {
     <button
       onClick={logout}
       disabled={pending}
-      className="text-muted-foreground hover:bg-foreground/5 cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200 disabled:opacity-50"
+      className="text-muted-foreground hover:bg-foreground/5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200 disabled:opacity-50"
     >
       {pending ? "Выходим…" : "Выйти"}
     </button>

@@ -108,7 +108,7 @@ export function ImageUpload({
           <button
             type="button"
             onClick={() => onChange(null)}
-            className="text-destructive hover:bg-destructive/10 cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
+            className="text-destructive hover:bg-destructive/10 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
           >
             Убрать
           </button>

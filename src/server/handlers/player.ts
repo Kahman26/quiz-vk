@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Server, Socket } from "socket.io";
 import { GAME_ERRORS } from "@/lib/game-types";
 import { prisma } from "@/lib/prisma";
+import { rateLimit } from "@/lib/rate-limit";
 import type {
   ClientToServerEvents,
   ServerToClientEvents,
@@ -23,7 +24,20 @@ type GameSocket = Socket<
 >;
 
 export function registerPlayerHandlers(io: Io, socket: GameSocket): void {
+  // Через сокет коды перебираются ещё дешевле, чем по HTTP: соединение уже
+  // открыто, и каждая попытка — один пакет. Ограничиваем по адресу соединения.
+  const address = socket.handshake.address;
+
   socket.on("player:join", async ({ code, nickname }, ack) => {
+    const limit = rateLimit(`socket-join:${address}`, 15, 60 * 1000);
+    if (!limit.allowed) {
+      ack({
+        ok: false,
+        error: `Слишком много попыток. Повторите через ${limit.retryAfterSec} с`,
+      });
+      return;
+    }
+
     const room = await ensureRoom(io, code);
 
     if (!room) {
@@ -110,6 +124,14 @@ export function registerPlayerHandlers(io: Io, socket: GameSocket): void {
 
     if (!roomCode || !participantId) {
       ack({ ok: false, error: "Вы не участвуете в игре" });
+      return;
+    }
+
+    // Повторный ответ и так отклоняется по существу, но поток событий
+    // от скрипта нагружал бы игровой цикл всех участников комнаты
+    const limit = rateLimit(`socket-answer:${participantId}`, 30, 60 * 1000);
+    if (!limit.allowed) {
+      ack({ ok: false, error: "Слишком часто" });
       return;
     }
 

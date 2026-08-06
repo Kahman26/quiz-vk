@@ -92,7 +92,7 @@ export function HostScreen({
           )}
           <button
             onClick={toggleMute}
-            className="text-muted-foreground hover:bg-foreground/5 cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
+            className="text-muted-foreground hover:bg-foreground/5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
           >
             {muted ? "Включить звук" : "Выключить звук"}
           </button>

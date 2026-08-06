@@ -88,7 +88,12 @@ export default async function OrganizerPage() {
                   </span>
                 </div>
 
-                <Link href={`/organizer/quiz/${quiz.id}`} className="group">
+                {/* Ссылка растянута до 44px по высоте: на телефоне попасть
+                    пальцем в строку заголовка иначе тяжело */}
+                <Link
+                  href={`/organizer/quiz/${quiz.id}`}
+                  className="group inline-flex min-h-11 items-center"
+                >
                   <h2 className="group-hover:text-primary text-lg">
                     {quiz.title}
                   </h2>

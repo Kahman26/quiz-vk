@@ -25,13 +25,13 @@ export function QuizCardActions({ quizId, played }: QuizCardActionsProps) {
           <button
             disabled={pending}
             onClick={() => startTransition(() => void removeQuiz(quizId))}
-            className="bg-destructive cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="bg-destructive inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             {played > 0 ? "Убрать" : "Удалить"}
           </button>
           <button
             onClick={() => setConfirming(false)}
-            className="text-muted-foreground cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold"
+            className="text-muted-foreground inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold"
           >
             Отмена
           </button>
@@ -45,13 +45,13 @@ export function QuizCardActions({ quizId, played }: QuizCardActionsProps) {
       <button
         disabled={pending}
         onClick={() => startTransition(() => void duplicateQuiz(quizId))}
-        className="text-muted-foreground hover:bg-foreground/5 cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200 disabled:opacity-50"
+        className="text-muted-foreground hover:bg-foreground/5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200 disabled:opacity-50"
       >
         Дублировать
       </button>
       <button
         onClick={() => setConfirming(true)}
-        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
+        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
       >
         {played > 0 ? "Убрать" : "Удалить"}
       </button>

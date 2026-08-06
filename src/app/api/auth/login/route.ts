@@ -6,9 +6,24 @@ import {
   signSession,
 } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
+import { clientIp, rateLimit, resetRateLimit } from "@/lib/rate-limit";
 import { fieldErrors, loginSchema } from "@/lib/validation/auth";
 
 export async function POST(request: Request) {
+  // Без ограничения пароль подбирается перебором: форма отвечает быстро
+  // и без капчи. Считаем по IP, потому что почту подбирающий меняет свободно.
+  const limit = rateLimit(`login:${clientIp(request)}`, 10, 5 * 60 * 1000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        errors: {
+          password: `Слишком много попыток входа. Повторите через ${limit.retryAfterSec} с`,
+        },
+      },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
+    );
+  }
+
   const parsed = loginSchema.safeParse(await request.json());
 
   if (!parsed.success) {
@@ -47,6 +62,10 @@ export async function POST(request: Request) {
       { status: 401 },
     );
   }
+
+  // Удачный вход снимает счётчик: иначе человек, забывший пароль
+  // и вспомнивший его с девятой попытки, остался бы заблокирован
+  resetRateLimit(`login:${clientIp(request)}`);
 
   const token = await signSession({
     userId: user.id,

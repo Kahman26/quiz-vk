@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { prisma } from "@/lib/prisma";
+import { rateLimit } from "@/lib/rate-limit";
 
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 /** Клиент уменьшает картинку перед отправкой; это защита от обхода клиента. */
@@ -12,6 +13,18 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { message: "Нужны права организатора" },
       { status: 403 },
+    );
+  }
+
+  // Картинки лежат в базе, поэтому поток загрузок — это прямой рост её размера.
+  // Шестьдесят в час покрывает сборку большого квиза и отсекает скрипт.
+  const limit = rateLimit(`upload:${user.userId}`, 60, 60 * 60 * 1000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        message: `Слишком много загрузок. Повторите через ${limit.retryAfterSec} с`,
+      },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
     );
   }
 

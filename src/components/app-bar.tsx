@@ -7,7 +7,10 @@ export async function AppBar() {
 
   return (
     <header className="border-border bg-surface flex items-center justify-between border-b px-6 py-4">
-      <Link href="/" className="font-display text-primary text-xl">
+      <Link
+        href="/"
+        className="font-display text-primary inline-flex min-h-11 items-center text-xl"
+      >
         QuizVK
       </Link>
 
@@ -25,13 +28,13 @@ export async function AppBar() {
         <div className="flex items-center gap-3">
           <Link
             href="/login"
-            className="text-muted-foreground px-3 py-2 text-sm font-semibold"
+            className="text-muted-foreground inline-flex min-h-11 items-center px-3 py-2 text-sm font-semibold"
           >
             Войти
           </Link>
           <Link
             href="/register"
-            className="bg-primary text-on-primary rounded-[--radius-field] px-4 py-2 text-sm font-semibold"
+            className="bg-primary text-on-primary inline-flex min-h-11 items-center rounded-[--radius-field] px-4 py-2 text-sm font-semibold"
           >
             Регистрация
           </Link>

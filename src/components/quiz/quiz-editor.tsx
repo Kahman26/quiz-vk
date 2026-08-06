@@ -293,7 +293,7 @@ export function QuizEditor({
             key={value}
             onClick={() => setTab(value)}
             className={cn(
-              "cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200",
+              "inline-flex min-h-11 cursor-pointer items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200",
               tab === value
                 ? "bg-primary text-on-primary"
                 : "text-muted-foreground hover:bg-foreground/5",

@@ -6,9 +6,24 @@ import {
   signSession,
 } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { fieldErrors, registerSchema } from "@/lib/validation/auth";
 
 export async function POST(request: Request) {
+  // Ограничение мягче, чем на входе: регистрация — редкое действие,
+  // но без него скриптом набивается сколько угодно учёток
+  const limit = rateLimit(`register:${clientIp(request)}`, 5, 60 * 60 * 1000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        errors: {
+          email: `Слишком много регистраций с этого адреса. Повторите через ${Math.ceil(limit.retryAfterSec / 60)} мин`,
+        },
+      },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } },
+    );
+  }
+
   const parsed = registerSchema.safeParse(await request.json());
 
   if (!parsed.success) {

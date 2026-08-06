@@ -116,7 +116,7 @@ export function QuestionEditor({
           <button
             type="button"
             onClick={onDelete}
-            className="text-destructive hover:bg-destructive/10 cursor-pointer rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
+            className="text-destructive hover:bg-destructive/10 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-[--radius-field] px-3 py-2 text-sm font-semibold transition-colors duration-200"
           >
             Удалить вопрос
           </button>

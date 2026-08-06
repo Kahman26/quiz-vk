@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+neon-tech-login-and-password.txt
+*.log
+.idea
+.vscode
+.claude
+src/generated
+docs
+design-system
+scripts
