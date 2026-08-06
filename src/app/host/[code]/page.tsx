@@ -37,5 +37,7 @@ export default async function HostPage({ params }: PageProps<"/host/[code]">) {
     },
   );
 
-  return <HostScreen code={code} qrDataUrl={qrDataUrl} />;
+  return (
+    <HostScreen code={code} sessionId={session.id} qrDataUrl={qrDataUrl} />
+  );
 }

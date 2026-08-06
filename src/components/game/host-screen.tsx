@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -22,9 +23,11 @@ import { useTimerSound } from "./use-timer-sound";
  */
 export function HostScreen({
   code,
+  sessionId,
   qrDataUrl,
 }: {
   code: string;
+  sessionId: string;
   qrDataUrl: string;
 }) {
   const game = useGame();
@@ -238,6 +241,23 @@ export function HostScreen({
               <LeaderboardList rows={game.rows.slice(3)} compact />
             </div>
           )}
+
+          {/* Выгрузка доступна прямо с экрана итогов, а не только из истории:
+              результаты чаще всего нужны сразу после игры */}
+          <div className="mt-10 flex justify-center gap-3">
+            <a
+              href={`/api/sessions/${sessionId}/export`}
+              className="border-primary text-primary min-h-11 rounded-[--radius-field] border-2 px-6 py-3 font-semibold"
+            >
+              Скачать результаты
+            </a>
+            <Link
+              href={`/organizer/session/${sessionId}`}
+              className="text-muted-foreground hover:bg-foreground/5 min-h-11 rounded-[--radius-field] px-6 py-3 font-semibold transition-colors duration-200"
+            >
+              Подробный отчёт
+            </Link>
+          </div>
         </section>
       )}
 

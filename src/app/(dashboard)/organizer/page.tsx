@@ -44,14 +44,23 @@ export default async function OrganizerPage() {
           </p>
         </div>
 
-        <form action={createQuiz}>
-          <button
-            type="submit"
-            className="bg-primary text-on-primary hover:bg-primary-hover min-h-11 cursor-pointer rounded-[--radius-field] px-6 py-3 font-semibold transition-colors duration-200"
+        <div className="flex items-center gap-2">
+          <Link
+            href="/organizer/history"
+            className="text-muted-foreground hover:bg-foreground/5 min-h-11 rounded-[--radius-field] px-4 py-3 font-semibold transition-colors duration-200"
           >
-            Создать квиз
-          </button>
-        </form>
+            История игр
+          </Link>
+
+          <form action={createQuiz}>
+            <button
+              type="submit"
+              className="bg-primary text-on-primary hover:bg-primary-hover min-h-11 cursor-pointer rounded-[--radius-field] px-6 py-3 font-semibold transition-colors duration-200"
+            >
+              Создать квиз
+            </button>
+          </form>
+        </div>
       </div>
 
       {quizzes.length === 0 ? (
