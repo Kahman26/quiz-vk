@@ -2,7 +2,8 @@
  * Контракт событий Socket.IO — один на сервер и клиент.
  * Если изменить сигнатуру здесь, TypeScript подсветит все разошедшиеся обработчики.
  *
- * Диаграмма фаз и правила — ROADMAP.md, раздел 4.
+ * Фазы игры: LOBBY → QUESTION → REVEAL → LEADERBOARD → QUESTION … → FINISHED.
+ * Автомат целиком описан в src/server/game-session.ts.
  */
 import type {
   LeaderboardRow,

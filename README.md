@@ -4,11 +4,8 @@
 квиз и запускает игру, участники подключаются с телефонов по коду комнаты,
 вопросы показываются всем синхронно, в конце — лидерборд.
 
-- План работ и обоснование решений — [ROADMAP.md](ROADMAP.md)
-- Модель данных — [docs/database.md](docs/database.md)
-- Развёртывание — [docs/deploy.md](docs/deploy.md)
-- Дизайн-система — [design-system/quizvk/MASTER.md](design-system/quizvk/MASTER.md)
-- Перенос макетов в Figma — [design-system/figma-import/README.md](design-system/figma-import/README.md)
+Проектная документация — пояснительная записка, схема базы данных, инструкция
+по развёртыванию и дизайн-система — поставляется отдельно от репозитория.
 
 ---
 

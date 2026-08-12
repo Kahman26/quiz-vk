@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Зависимости
 /node_modules
 /.pnp
 .pnp.*
@@ -10,45 +8,64 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# Сборка
 /.next/
 /out/
-
-# production
 /build
+/coverage
 
-# misc
-.DS_Store
+# Переменные окружения. Пример коммитим — в нём только заглушки
+.env*
+!.env.example
+
+# Учётные данные — никогда не коммитим.
+# Файл с доступами к Neon лежит в корне проекта у разработчика.
+neon-tech-login-and-password.txt
+*credentials*
+*secret*
 *.pem
+*.key
 
-# debug
+# Проектная документация и дизайн-материалы держатся вне репозитория:
+# пояснительная записка, схема БД, инструкция по развёртыванию, дизайн-система
+# и файлы для переноса макетов в Figma. Они сдаются отдельно, а в репозитории
+# остаётся только кодовая база.
+/docs/
+/design-system/
+
+# Файлы для агентов. AGENTS.md пересоздаётся при каждом `next dev`,
+# поэтому без правила он возвращался бы в неотслеживаемых при каждом запуске.
+AGENTS.md
+CLAUDE.md
+
+# Локальные настройки инструментов.
+# settings.local.json содержит выданные разрешения конкретной машины
+# и на другом компьютере смысла не имеет. У многих он исключён глобальным
+# gitignore, но полагаться на это нельзя: репозиторий должен быть
+# самодостаточным, иначе файл уедет в историю с первого же клона.
+.claude/settings.local.json
+.idea/
+.vscode/
+*.swp
+
+# Логи
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
+# Служебные файлы операционных систем
+.DS_Store
+Thumbs.db
+Desktop.ini
 
-# credentials — никогда не коммитим
-neon-tech-login-and-password.txt
-*credentials*
-*secret*
-
-# ide
-.idea/
-.vscode/
-
-# vercel
-.vercel
-
-# typescript
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
 
-# prisma client — генерируется на postinstall
+# Клиент Prisma — генерируется на postinstall, в репозитории не нужен
 /src/generated
+
+# Хостинг
+.vercel

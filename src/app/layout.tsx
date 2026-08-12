@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./fonts.css";
 import "./globals.css";
 
-// Шрифты выбраны с учётом кириллицы — автоподбор плагина её не покрывал.
-// См. design-system/quizvk/MASTER.md, раздел «Отступления от автогенерации».
-// Подключены файлами из public/fonts, а не через next/font/google:
-// обоснование — в шапке src/app/fonts.css.
+// Шрифты выбраны с учётом кириллицы: у многих гарнитур, которые подходят
+// по стилю, кириллического набора нет, и русский текст свалился бы
+// на системный шрифт. Подключены файлами из public/fonts, а не через
+// next/font/google — обоснование в шапке src/app/fonts.css.
 
 export const metadata: Metadata = {
   title: "QuizVK",

@@ -4,7 +4,8 @@
  * Самописная сессия вместо Auth.js — потому что тот же токен должен проверяться
  * в рукопожатии Socket.IO, а не только в HTTP-роутах Next. Здесь это три строки
  * на `jose`, который работает и в Node, и в edge-рантайме middleware.
- * Подробнее — ROADMAP.md, раздел 1.
+ * У Auth.js та же задача решается внутренней функцией decode() с точным
+ * совпадением соли и имени куки — API, менявшийся между бета-версиями.
  */
 import { jwtVerify, SignJWT } from "jose";
 import type { Role } from "@/generated/prisma/enums";

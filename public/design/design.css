@@ -1,5 +1,5 @@
-/* Прототипы QuizVK. Токены синхронизированы с src/app/globals.css
-   и design-system/quizvk/MASTER.md. Менять только вместе с ними. */
+/* Прототипы QuizVK. Токены синхронизированы с src/app/globals.css —
+   менять только вместе с ними, иначе макеты разойдутся с приложением. */
 
 @import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Russo+One&display=swap");
 
